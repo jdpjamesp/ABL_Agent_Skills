@@ -1,6 +1,7 @@
 ---
 name: inventory-abl-xref-includes
 description: 'Use when listing direct, nested, or conditional ABL include dependencies, including when a source file fails compilation. Prefer compiler XREF for successful compiles; recursively trace source include references as a fallback and report evidence and uncertainty. Save a list only when requested.'
+license: Apache-2.0
 ---
 
 <!--

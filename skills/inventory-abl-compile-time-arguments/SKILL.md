@@ -1,6 +1,7 @@
 ---
 name: inventory-abl-compile-time-arguments
 description: 'Find executable ABL programs containing positional compile-time argument references such as {1} and {2}. Use to inventory programs requiring source deployment or identify precompilation exclusions. Writes one filename-only text list; does not scan include files or modify build configuration.'
+license: Apache-2.0
 ---
 
 <!--
