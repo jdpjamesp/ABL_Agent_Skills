@@ -5,6 +5,7 @@ preset_base: strict
 llm_analysis:
   max_instruction_body_chars: 30000
   max_referenced_file_chars: 15000
+  max_code_file_chars: 30000
 
 suppressions:
   - rule_id: COMPOUND_FETCH_EXECUTE
