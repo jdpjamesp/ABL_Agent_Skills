@@ -27,7 +27,7 @@ class ReferenceTests(unittest.TestCase):
                 self.assertFalse(has_positional_reference(text))
 
     def test_strings_and_comment_boundaries(self):
-        self.assertTrue(has_positional_reference('MESSAGE "http://host/{2}".'))
+        self.assertTrue(has_positional_reference('MESSAGE "report/{2}".'))
         self.assertTrue(has_positional_reference('/* " */ MESSAGE "{2}".'))
         self.assertTrue(has_positional_reference('MESSAGE "/* {2} */".'))
         self.assertFalse(has_positional_reference('MESSAGE "x". /* " */ // {2}'))
