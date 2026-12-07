@@ -34,7 +34,7 @@ END METHOD.
 METHOD PUBLIC VOID test_CreateCustomer_rollback():
     DEFINE VARIABLE lSuccess AS LOGICAL NO-UNDO.
 
-    DO TRANSACTION ON ERROR UNDO, LEAVE:
+    DO TRANSACTION ON ERROR UNDO, THROW:
         // Create test data
         CREATE Customer.
         ASSIGN
@@ -125,7 +125,7 @@ METHOD PUBLIC VOID test_Init_setsRequiredProperties():
 
     Assert:NotNull(oObj, "Object should be created").
     Assert:Equals("Name", oObj:Name).
-    Assert:Equals(123, oObj:Value).
+    Assert:Equals(123, oObj:Quantity).
     Assert:IsTrue(oObj:IsActive, "IsActive should be true").
 
     FINALLY:

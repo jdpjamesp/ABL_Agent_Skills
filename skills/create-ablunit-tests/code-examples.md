@@ -200,21 +200,19 @@ END METHOD.
 METHOD PUBLIC VOID test_AnotherMethod_usesSetupInstance():
     oTestInstance:SetValue("TestValue").
 
-    Assert:Equals("TestValue", oTestInstance:GetValue(), "Value should be set").
+    Assert:Equals("TestValue", oTestInstance:GetValue()).
 END METHOD.
 ```
 
 ### Pattern 6: Using @BeforeAll for Expensive Setup
 
 ```abl
-DEFINE PRIVATE STATIC VARIABLE hDatabase AS HANDLE NO-UNDO.
 DEFINE PRIVATE VARIABLE oTestInstance AS ClassName NO-UNDO.
 
 @BeforeAll.
 METHOD PUBLIC STATIC VOID setupDatabase():
     // Expensive operation - runs once before all tests
-    CONNECT VALUE("sports2020") NO-ERROR.
-    hDatabase = LAST-EVENT:SELF.
+    CONNECT VALUE("sports2020").
 END METHOD.
 
 @AfterAll.
