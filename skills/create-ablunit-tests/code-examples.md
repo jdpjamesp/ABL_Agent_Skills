@@ -234,4 +234,6 @@ METHOD PUBLIC VOID tearDown():
 END METHOD.
 ```
 
+Connecting in `@BeforeAll` works only when the test class itself does not refer to database tables. If it does, connect at startup (for example `-pf dbconn.pf`) and leave the `CONNECT`/`DISCONNECT` out of `@BeforeAll`/`@AfterAll`.
+
 **Continued in `code-examples-advanced.md`:** Pattern 7 (database operations with test data), Pattern 8 (transaction rollback), Pattern 9 (edge cases), Pattern 10 (state changes), Pattern 11 (multiple assertions), test method naming conventions, and the Arrange-Act-Assert pattern.

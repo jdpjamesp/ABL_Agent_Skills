@@ -55,6 +55,8 @@ METHOD PUBLIC VOID test_CreateCustomer_rollback():
 END METHOD.
 ```
 
+Keep `ON ERROR UNDO, THROW` on this block; with `UNDO, LEAVE` a failed assertion inside it is swallowed. Because the test class refers to `Customer`, connect the database at startup (for example `-pf dbconn.pf`), not in `@BeforeAll` (see `database-safety.md`, Strategy 2).
+
 ### Pattern 9: Testing Edge Cases
 
 ```abl

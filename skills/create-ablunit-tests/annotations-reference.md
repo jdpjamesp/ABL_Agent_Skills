@@ -176,7 +176,7 @@ END METHOD.
 | `Assert:NotNull(object[, message])` | Not null check - optional message |
 | `Assert:NotNullOrEmpty(string[, message])` | String not empty - optional message |
 
-**Note:** Not all Assert methods support optional message parameters. `Equals()` and `NotEqual()` only accept two parameters (expected and actual values). If you need a custom error message when comparing values, use `Assert:IsTrue(value1 = value2, "custom message")` instead.
+**Note:** Not all Assert methods support optional message parameters. `Equals()` and `NotEqual()` only accept two parameters (expected and actual values). If you need a custom error message when comparing values, use `Assert:IsTrue(value1 = value2, "custom message")` instead. For objects, `=` compares references; use `Assert:IsTrue(oExpected:Equals(oActual), "custom message")` to compare values.
 
 ## Best Practices
 

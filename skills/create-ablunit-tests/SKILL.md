@@ -181,7 +181,7 @@ END METHOD.
 - State changes (verify side effects)
 
 **Common assertions:**
-- `Assert:Equals(expected, actual)` - takes no message; use `Assert:IsTrue(expected = actual, message)` if you need one
+- `Assert:Equals(expected, actual)` - takes no message; use `Assert:IsTrue(expected = actual, message)` if you need one (for objects, `=` compares references; use `expected:Equals(actual)` to compare values)
 - `Assert:IsTrue(condition, message)` / `Assert:IsFalse(condition, message)`
 - `Assert:IsNull(object, message)` / `Assert:NotNull(object, message)`
 - `Assert:NotNullOrEmpty(string, message)`
