@@ -43,6 +43,12 @@ foreach ($arg in $rest) {
   }
 }
 
+# The PROPATH and build folder come from openedge-project.json in the current folder.
+if (-not (Test-Path -LiteralPath "openedge-project.json" -PathType Leaf)) {
+  Write-Error "openedge-project.json not found in $((Get-Location).Path). Run from the project root."
+  exit 2
+}
+
 # Build a raw tail string EXACTLY as tokens joined by spaces
 # (this preserves order; and since you used --%, tokens are already literal)
 $restLine = $rest -join ' '
@@ -58,4 +64,8 @@ Write-Host $cmdLine
 Write-Host '================================================'
 
 # Execute via cmd so mbpro.bat sees one cohesive command line
-cmd.exe /s /c $cmdLine
+cmd.exe /s /c $cmdLine | Tee-Object -Variable output
+
+# _progres can exit 0 when compilation fails, so check the output itself.
+if (@(@($output) -match '^Compilation successful for:').Count -eq 0) { exit 1 }
+exit 0
