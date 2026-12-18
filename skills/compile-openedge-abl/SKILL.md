@@ -17,6 +17,8 @@ First, determine the openedge parameters to use for running a batch file. This s
 Second, determine the DLC environment variable to use
 Next, run the compilefile.ps1 file with the source file as a parameter. Add the remaining startup parameters to the command line.
 
+Run it from the project root: the script reads the PROPATH and build folder from `openedge-project.json` in the current folder, and stops if that file is not there. The r-code is saved under `<build>/tempess`, where `<build>` is the `build` folder of the `source` entry, not in `<build>` itself, so it does not replace r-code from the project build.
+
 Use the skill invocation's Base Directory as the directory that contains `compilefile.ps1`. The skill tool reports this Base Directory when the skill is invoked. Convert the `file:///...` URI to a local filesystem path if needed, then append `compilefile.ps1`.
 
 Do not use file search to locate `compilefile.ps1`. Skill directories may be junctions, symlinks, or gitignored, and file search tools may skip them. The authoritative location is the Base Directory reported for this skill invocation.
@@ -47,6 +49,8 @@ powershell.exe -NoProfile -File $scriptPath src\web\helloworld.w other params he
 
 ## Reporting Results
 
+The script exits 0 when the file compiled (with or without warnings) and 1 when it did not. It exits 2 for invalid arguments or when `openedge-project.json` is not in the current folder.
+
 If the compilation was successful, the response should say "Compilation successful for: <filename>". If the compilation was not successful, the response should say "Compilation failed for: <filename>".
 
 When this skill is invoked at the user's explicit request, include the relevant compiler output in the chat response, especially failure diagnostics.
@@ -59,5 +63,5 @@ Verify the bundled script(s) before first use: `Get-FileHash <file> -Algorithm S
 
 | File | SHA-256 |
 |---|---|
-| `compilefile.p` | `27C4CE3A1F58F559B2826C6763329ACF2F3499D3F6B8259975F3203F0B446C78` |
-| `compilefile.ps1` | `CD982524D09A17AE8AF46A0464A7E85D633E7DBF919A2C10619D24813306188C` |
+| `compilefile.p` | `33C3BCD8ABD62DB83968CD3D3D9959C63A9B3A153D3726A2F8B426DBC049A9A4` |
+| `compilefile.ps1` | `CC1DA0C4941D30DFF78652E344899151B9DA8AA7210AF3694C4F119E0D64068B` |
